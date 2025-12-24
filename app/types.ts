@@ -41,3 +41,12 @@ export interface ChatState {
   messages: Message[];
   isLoading: boolean;
 }
+export interface DigitalProduct {
+  title: string;
+  subtitle: string;
+  price: string;
+  description: string;
+  features: string[];
+  includedItems: { name: string; format: string }[];
+  faqs: { question: string; answer: string }[];
+}

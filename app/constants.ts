@@ -1,4 +1,4 @@
-import { Project, Service, Skill, NavigationItem } from "./types";
+import { Project, Service, Skill, NavigationItem, DigitalProduct } from "./types";
 
 export const PERSONAL_INFO = {
   name: "Sadaf Shahab",
@@ -15,6 +15,7 @@ export const NAVIGATION: NavigationItem[] = [
   { name: "Home", path: "/" },
   { name: "About", path: "/about" },
   { name: "Projects", path: "/projects" },
+  { name: "Resources", path: "/resources" },
   { name: "Services", path: "/services" },
   { name: "Contact", path: "/contact" },
 ];
@@ -79,6 +80,43 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const DIGITAL_PRODUCT: DigitalProduct = {
+  title: "The Ultimate Freelance Developer OS",
+  subtitle:
+    "Stop managing chaos. Start scaling your business. A complete Notion system + Code Templates for high-ticket developers.",
+  price: "$49",
+  description:
+    "I took my 5+ years of experience managing clients, projects, and finances and condensed it into a single operating system. This isn't just a template; it's the exact workflow I use to handle enterprise clients.",
+  features: [
+    "Client Portal Dashboard",
+    "Automated Invoice Generation",
+    "Project Timeline Tracker",
+    "Code Snippet Library Manager",
+  ],
+  includedItems: [
+    { name: "Notion Workspace Template", format: ".notion" },
+    { name: "Client Contract Boilerplate", format: ".pdf / .docx" },
+    { name: "Project Proposal Deck", format: ".fig" },
+    { name: "React Admin Dashboard Starter", format: "Source Code" },
+  ],
+  faqs: [
+    {
+      question: "How do I receive the files?",
+      answer:
+        "Once payment is confirmed via email or WhatsApp, I will send you a direct download link within 24 hours.",
+    },
+    {
+      question: "Do I need paid Notion?",
+      answer:
+        "No, this template works perfectly with the free version of Notion.",
+    },
+    {
+      question: "Can I use the code for client projects?",
+      answer:
+        "Absolutely. You get a limitless commercial license for the code starter kit.",
+    },
+  ],
+};
 export const SERVICES: Service[] = [
   {
     id: "web-dev",
