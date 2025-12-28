@@ -1,12 +1,4 @@
-export interface Project {
-  id: string;
-  title: string;
-  description: string;
-  category: "Web App" | "Marketing" | "Training";
-  techStack: string[];
-  link: string;
-  image: string;
-}
+
 
 export interface Service {
   id: string;
@@ -34,6 +26,7 @@ export interface Message {
   text: string;
   timestamp: Date;
   isError?: boolean;
+    suggestions?: string[]; 
 }
 
 export interface ChatState {
@@ -42,6 +35,10 @@ export interface ChatState {
   isLoading: boolean;
 }
 export interface DigitalProduct {
+  id: string; // Slug for routing
+  image: string;
+  type: "Code" | "Template" | "PDF" | "Course" | "UI Kit";
+  skillLevel: "Beginner" | "Intermediate" | "Advanced";
   title: string;
   subtitle: string;
   price: string;

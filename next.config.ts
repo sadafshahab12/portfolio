@@ -9,6 +9,11 @@ const nextConfig: NextConfig = {
         hostname: "*",
         port: "",
       },
+      {
+        protocol: "http",
+        hostname: "localhost",
+        port: "1337", // include the port if using a custom port
+      },
     ],
   },
 };

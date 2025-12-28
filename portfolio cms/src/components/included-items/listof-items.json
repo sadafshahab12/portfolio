@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_included_items_listof_items",
+  "info": {
+    "displayName": "listofItems",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "names": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string"
+    }
+  },
+  "config": {}
+}

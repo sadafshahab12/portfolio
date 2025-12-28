@@ -1,20 +1,38 @@
 "use client";
-import React, { useState } from "react";
+
+import React, { useEffect, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import SEOHead from "../components/SEOHead";
 import ProjectCard from "../components/ProjectCard";
-import { PROJECTS } from "../constants";
+import { Project } from "./types";
 
 const filterCategories = ["All", "Web App", "Marketing", "Training"] as const;
 type FilterCategory = (typeof filterCategories)[number];
 
 const Projects: React.FC = () => {
+  const [projects, setProjects] = useState<Project[]>([]);
   const [filter, setFilter] = useState<FilterCategory>("All");
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchProjects = async () => {
+      try {
+        const res = await fetch(
+          `${process.env.NEXT_PUBLIC_STRAPI_BASED_URL}/api/projects?populate=*`
+        );
+        const json = await res.json();
+        setProjects(json.data); // API data array
+      } catch (error) {
+        console.error("Failed to fetch projects:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchProjects();
+  }, []);
 
   const filteredProjects =
-    filter === "All"
-      ? PROJECTS
-      : PROJECTS.filter((p) => p.category === filter);
+    filter === "All" ? projects : projects.filter((p) => p.category === filter);
 
   return (
     <>
@@ -34,7 +52,6 @@ const Projects: React.FC = () => {
           </p>
         </div>
 
-        {/* Filter Controls */}
         <div className="flex justify-center flex-wrap gap-4 mb-12">
           {filterCategories.map((cat) => (
             <button
@@ -51,19 +68,24 @@ const Projects: React.FC = () => {
           ))}
         </div>
 
-        {/* Projects Grid */}
-        <motion.div
-          layout
-          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          <AnimatePresence>
-            {filteredProjects.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </AnimatePresence>
-        </motion.div>
+        {loading ? (
+          <div className="text-center py-20 text-gray-500">
+            Loading projects...
+          </div>
+        ) : (
+          <motion.div
+            layout
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            <AnimatePresence>
+              {filteredProjects.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </AnimatePresence>
+          </motion.div>
+        )}
 
-        {filteredProjects.length === 0 && (
+        {!loading && filteredProjects.length === 0 && (
           <div className="text-center py-20 text-gray-500">
             No projects found in this category.
           </div>

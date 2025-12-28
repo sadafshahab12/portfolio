@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_list_of_faqs_faqs",
+  "info": {
+    "displayName": "Faqs",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "questions": {
+      "type": "text"
+    },
+    "answer": {
+      "type": "text"
+    }
+  },
+  "config": {}
+}

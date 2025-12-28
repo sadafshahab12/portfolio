@@ -96,6 +96,7 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
   const [inputValue, setInputValue] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const lastMessage = messages[messages.length - 1];
 
   // Auto-scroll to bottom
   useEffect(() => {
@@ -186,7 +187,22 @@ const ChatWindow: React.FC<ChatWindowProps> = ({
 
             <div ref={messagesEndRef} />
           </div>
-
+          {/* Suggestions */}
+          <div>
+            {lastMessage?.suggestions?.length ? (
+              <div className="flex flex-wrap gap-2 p-3 bg-gray-100 rounded-b-xl">
+                {lastMessage.suggestions.map((sug) => (
+                  <button
+                    key={sug}
+                    onClick={() => onSend(sug)}
+                    className="bg-indigo-500 text-white px-3 py-1 rounded-full hover:bg-indigo-600"
+                  >
+                    {sug}
+                  </button>
+                ))}
+              </div>
+            ) : null}
+          </div>
           {/* Input Area */}
           <div className="border-t border-gray-100 bg-white p-3 rounded-b-2xl">
             <form
@@ -224,6 +240,19 @@ const ChatWidget: React.FC = () => {
   const [messages, setMessages] = useState<Message[]>([]);
   const [isLoading, setIsLoading] = useState(false);
 
+  useEffect(() => {
+    if (messages.length === 0) {
+      setMessages([
+        {
+          id: `model-${Date.now()}`,
+          role: "model",
+          text: "Hello! I'm Sadaf's assistant. How can I help you today?",
+          timestamp: new Date(),
+        },
+      ]);
+    }
+  }, []);
+
   const toggleChat = () => setIsOpen(!isOpen);
 
   const sendMessage = async (text: string) => {
@@ -234,35 +263,37 @@ const ChatWidget: React.FC = () => {
       timestamp: new Date(),
     };
 
-    const newMessages = [...messages, userMessage];
-    setMessages(newMessages);
+    setMessages((prev) => [...prev, userMessage]);
     setIsLoading(true);
 
     try {
       const response = await fetch("/api/chat", {
         method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({ messages: newMessages }),
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text }), // ✅ FIXED
       });
 
-      if (!response.ok) {
-        throw new Error("API error");
-      }
+      const data = await response.json();
 
-      const agentMessage = await response.json();
-      setMessages((prevMessages) => [...prevMessages, agentMessage]);
-    } catch (error) {
-      console.log(error);
-      const errorMessage: Message = {
-        id: `error-${Date.now()}`,
+      const agentMessage: Message = {
+        id: `model-${Date.now()}`,
         role: "model",
-        text: "Sorry, I encountered an error. Please try again.",
+        text: data.answer,
         timestamp: new Date(),
-        isError: true,
       };
-      setMessages((prevMessages) => [...prevMessages, errorMessage]);
+
+      setMessages((prev) => [...prev, agentMessage]);
+    } catch (err) {
+      setMessages((prev) => [
+        ...prev,
+        {
+          id: `error-${Date.now()}`,
+          role: "model",
+          text: "Sorry, I encountered an error. Please try again.",
+          timestamp: new Date(),
+          isError: true,
+        },
+      ]);
     } finally {
       setIsLoading(false);
     }

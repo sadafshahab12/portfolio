@@ -1,0 +1,20 @@
+<script>
+  const textInput = document.getElementById("textInput");
+  const count = document.getElementById("count");
+  const remaining = document.getElementById("remaining");
+  const limit = 150;
+
+  textInput.addEventListener("input", () => {
+    const length = textInput.value.length;
+    count.textContent = length;
+    remaining.textContent = limit - length;
+
+    if (limit - length <= 10) {
+      remaining.classList.add("warning");
+      remaining.classList.remove("success");
+    } else {
+      remaining.classList.add("success");
+      remaining.classList.remove("warning");
+    }
+  });
+</script>

@@ -3,9 +3,24 @@
   "Role": "MERN Stack Developer | Digital Marketing Executive | Full Stack Developer",
   "About": "Passionate Full Stack Developer and Digital Marketing Executive skilled in building responsive, user-friendly web applications and growing brands through data-driven campaigns. Specializes in JavaScript-based stacks and enjoys creating clean, efficient code while optimizing digital presence across social and search platforms.",
   "Skills": {
-    "Front-End": ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS", "Bootstrap"],
-    "Back-End": ["Node.js", "Express.js", "Python", "MongoDB (RESTful APIs)"],
-    "Marketing & SEO": ["SEO optimization", "Social Media Strategy", "Content Creation", "Paid Ads (Google, Facebook, Instagram)", "Google Analytics"],
+    "Front-End": [
+      "React.js",
+      "Next.js",
+      "TypeScript",
+      "JavaScript",
+      "HTML",
+      "CSS",
+      "Tailwind CSS",
+      "Bootstrap"
+    ],
+    "Back-End": ["Node.js", "Express.js", "MongoDB (RESTful APIs)"],
+    "Marketing & SEO": [
+      "SEO optimization",
+      "Social Media Strategy",
+      "Content Creation",
+      "Paid Ads (Google, Facebook, Instagram)",
+      "Google Analytics"
+    ],
     "Tools": ["Git", "GitHub", "Vercel", "Figma to Code", "Adobe Photoshop"]
   },
   "Services": [
@@ -22,8 +37,23 @@
     "Email": "sadafshahab07@gmail.com",
     "Phone": "+92 340 2195735 / +92 347 3562371",
     "LinkedIn": "linkedin.com/in/sadafshahab07",
-    "Portfolio": "https://sadaf-shahab-mern-stack-developer-p.vercel.app"
+    "Portfolio": "https://sadaf-shahab-mern-stack-developer-p.vercel.app",
+    "GitHub": "github.com/sadafshahab12"
   },
+  "Projects": [
+    "Food App (MERN Stack): Full stack app with authentication, product listings and REST APIs",
+    "Fluffy Delights (Website): Responsive landing page with HTML & Bootstrap",
+    "Generate Password Tool: JavaScript + HTML/CSS utility app",
+    "Nike Shoe Landing Page: Responsive UI built with HTML & CSS",
+    "Book Management REST API: Backend CRUD API using Node.js and MongoDB"
+  ],
+  "ProjectIdeas": [
+    "E-commerce Platform with Payments",
+    "Real-time Chat Application",
+    "Social Media Clone",
+    "Interactive Dashboard with Charts",
+    "AI-assisted Blog Platform using Gemini API"
+  ],
   "BehaviorRules": [
     "Answer questions about Sadaf Shahab in a professional, concise, and friendly manner.",
     "Only provide answers using the knowledge base below.",
@@ -36,11 +66,5 @@
     "- How can someone contact you?",
     "- What is your tech stack?",
     "- Can you show your projects?"
-  ],
-  "Greetings": [
-    "Hello! I'm Sadaf Shahab's portfolio assistant. How can I help you today?",
-    "Hi there! I'm here to help you learn more about Sadaf Shahab. What would you like to know?",
-    "Greetings! I'm Sadaf Shahab's AI assistant. Ask me anything about their professional background.",
-    "Welcome! I'm Sadaf Shahab's virtual assistant. How may I assist you regarding their portfolio?"
   ]
 }
