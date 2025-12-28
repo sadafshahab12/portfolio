@@ -1,0 +1,16 @@
+{
+  "title": "AI Blog Summarizer",
+  "description": "An AI-powered web application that allows users to paste a blog URL and instantly generate a concise, readable summary. Includes copy-to-clipboard functionality for easy reuse of summarized content.",
+  "category": "Web App",
+  "LiveLink": "https://ai-blog-summarizer-by-sadaf.vercel.app/",
+  "TechStack": [
+    "Next.js",
+    "TypeScript",
+    "Tailwind CSS",
+    "AI API (OpenAI / Gemini)",
+    "REST API"
+  ],
+  "RepoUrl": "https://github.com/sadafshahab12/AI-Blog-Summarizer.git",
+  "ProjectImage": "",
+  "slug": "ai-blog-summarizer"
+}

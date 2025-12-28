@@ -29,12 +29,12 @@
         "Training"
       ]
     },
-    "TechStack": {
+    "techStack": {
       "type": "component",
       "component": "list-of-tech.tech-stack",
       "repeatable": true
     },
-    "ProjectImage": {
+    "projectImage": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
@@ -44,10 +44,10 @@
         "audios"
       ]
     },
-    "RepoUrl": {
+    "repoUrl": {
       "type": "text"
     },
-    "LiveLink": {
+    "liveLink": {
       "type": "text"
     }
   }

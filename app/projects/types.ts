@@ -1,9 +1,14 @@
-// types.ts
+// --------------------
+// Tech Stack
+// --------------------
 export interface TechStack {
   id: number;
   TechName: string;
 }
 
+// --------------------
+// Project Image Formats
+// --------------------
 export interface ProjectImageFormat {
   name: string;
   hash: string;
@@ -20,8 +25,13 @@ export interface ProjectImageFormat {
 export interface ProjectImageFormats {
   thumbnail: ProjectImageFormat;
   small: ProjectImageFormat;
+  medium: ProjectImageFormat;
+  large: ProjectImageFormat;
 }
 
+// --------------------
+// Project Image
+// --------------------
 export interface ProjectImage {
   id: number;
   documentId: string;
@@ -44,6 +54,9 @@ export interface ProjectImage {
   publishedAt: string;
 }
 
+// --------------------
+// Project
+// --------------------
 export interface Project {
   id: number;
   documentId: string;
@@ -57,13 +70,12 @@ export interface Project {
   LiveLink: string;
   slug: string;
   TechStack: TechStack[];
-  ProjectImage: {
-    data: {
-      attributes: ProjectImage;
-    };
-  };
+  ProjectImage: ProjectImage; // ✅ flattened media
 }
 
+// --------------------
+// API Response
+// --------------------
 export interface ApiResponse {
   data: Project[];
   meta: {
@@ -74,4 +86,12 @@ export interface ApiResponse {
       total: number;
     };
   };
+}
+export interface  PushProject {
+  title: string;
+  description: string;
+  githubUrl: string;
+  liveUrl?: string;
+  techStack: string[];
+  featured: boolean;
 }
